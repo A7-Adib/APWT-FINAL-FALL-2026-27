@@ -1,0 +1,367 @@
+/* Design tokens and layout styles for the Student Dashboard */
+
+:root {
+  /* Color palette */
+  --color-bg-page: #f4f6fb;
+  --color-bg-surface: #ffffff;
+  --color-bg-subtle: #edf1f8;
+  --color-header-bg: #0f1e36;
+  --color-header-surface: rgba(255, 255, 255, 0.1);
+  --color-header-text: #f8fafc;
+  --color-header-muted: #cbd5e1;
+
+  --color-text-primary: #132238;
+  --color-text-secondary: #4a5b73;
+  --color-text-muted: #697991;
+  --color-accent: #1d4ed8;
+  --color-accent-soft: #e8f0fe;
+  --color-border: #dce3ef;
+
+  /* Typography */
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.375rem;
+  --font-size-2xl: 1.75rem;
+
+  /* Spacing scale */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.25rem;
+
+  /* Radii and elevation */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-pill: 9999px;
+  --shadow-card: 0 1px 3px rgba(15, 30, 54, 0.08), 0 6px 16px rgba(15, 30, 54, 0.04);
+  --shadow-card-hover: 0 8px 24px rgba(15, 30, 54, 0.12);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-page);
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-shell {
+  min-block-size: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header and navigation */
+.dashboard-header {
+  background: linear-gradient(135deg, var(--color-header-bg) 0%, #1b3258 100%);
+  color: var(--color-header-text);
+  border-block-end: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.dashboard-header__inner {
+  inline-size: min(100% - 2rem, 72rem);
+  margin-inline: auto;
+  padding-block: var(--space-lg);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md) var(--space-xl);
+}
+
+.dashboard-header__brand {
+  min-inline-size: 0;
+}
+
+.dashboard-header__title {
+  margin: 0;
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.dashboard-header__tagline {
+  margin: var(--space-xs) 0 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-header-muted);
+}
+
+.dashboard-nav__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.dashboard-nav__link {
+  display: inline-block;
+  padding-block: var(--space-sm);
+  padding-inline: var(--space-md);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--color-header-muted);
+  text-decoration: none;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.dashboard-nav__link:hover {
+  color: var(--color-header-text);
+  background-color: var(--color-header-surface);
+}
+
+.dashboard-nav__link[aria-current='page'] {
+  color: var(--color-header-bg);
+  background-color: var(--color-header-text);
+  font-weight: 600;
+}
+
+.dashboard-nav__link:focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+/* Main dashboard container */
+.dashboard-main {
+  inline-size: min(100% - 2rem, 72rem);
+  margin-inline: auto;
+  padding-block: var(--space-xl);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.section-heading {
+  margin: 0 0 var(--space-xs);
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.section-subtitle {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+/* Overview summary strip */
+.overview-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.overview-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: var(--space-md);
+}
+
+/* StatBadge component */
+.stat-badge {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding-block: var(--space-sm);
+  padding-inline: var(--space-md);
+  background-color: var(--color-bg-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.stat-badge--highlight {
+  background-color: var(--color-bg-surface);
+  box-shadow: var(--shadow-card);
+  padding-block: var(--space-md);
+  padding-inline: var(--space-lg);
+  border-radius: var(--radius-md);
+}
+
+.stat-badge__label {
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+}
+
+.stat-badge__value {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-badge--highlight .stat-badge__value {
+  font-size: var(--font-size-xl);
+  color: var(--color-accent);
+}
+
+/* CourseTag component */
+.course-tag {
+  display: inline-flex;
+  align-items: center;
+  padding-block: var(--space-xs);
+  padding-inline: 0.75rem;
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  line-height: 1.4;
+  border: 1px solid var(--tag-border, #bfdbfe);
+  background-color: var(--tag-bg, #eff6ff);
+  color: var(--tag-text, #1e40af);
+}
+
+/* Student directory grid */
+.roster-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.student-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: var(--space-lg);
+}
+
+/* StudentCard component */
+.student-card {
+  grid-row: span 3;
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  grid-template-rows: subgrid;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.student-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.student-card__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  min-inline-size: 0;
+}
+
+.student-card__avatar {
+  display: block;
+  inline-size: 4rem;
+  block-size: 4rem;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--color-accent-soft);
+  background-color: var(--color-bg-subtle);
+  flex-shrink: 0;
+}
+
+.student-card__identity {
+  min-inline-size: 0;
+}
+
+.student-card__name {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  line-height: 1.3;
+}
+
+.student-card__meta {
+  margin: var(--space-xs) 0 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.student-card__id {
+  display: inline-block;
+  margin-block-start: var(--space-xs);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  color: var(--color-accent);
+  background-color: var(--color-accent-soft);
+  padding-block: 0.125rem;
+  padding-inline: var(--space-sm);
+  border-radius: var(--radius-sm);
+}
+
+.student-card__stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+
+.student-card__courses {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding-block-start: var(--space-sm);
+  border-block-start: 1px solid var(--color-border);
+}
+
+.student-card__courses-label {
+  margin: 0;
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+}
+
+.course-tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  flex-wrap: balance;
+  gap: var(--space-sm);
+  align-content: flex-start;
+}
+
+.dashboard-footer {
+  inline-size: min(100% - 2rem, 72rem);
+  margin-inline: auto;
+  padding-block: var(--space-lg);
+  border-block-start: 1px solid var(--color-border);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-nav__link,
+  .student-card {
+    transition: none;
+  }
+
+  .student-card:hover {
+    transform: none;
+  }
+}
