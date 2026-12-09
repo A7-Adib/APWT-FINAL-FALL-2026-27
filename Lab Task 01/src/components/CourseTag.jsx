@@ -2,34 +2,34 @@ import PropTypes from 'prop-types';
 
 const TAG_PALETTES = {
   blue: {
-    bg: '#eff6ff',
-    border: '#bfdbfe',
-    text: '#1e40af',
+    bg: '#e3f5f1',
+    border: '#7bd7c4',
+    text: '#03403a',
   },
   emerald: {
-    bg: '#ecfdf5',
-    border: '#a7f3d0',
-    text: '#065f46',
+    bg: '#e6f4ea',
+    border: '#9bd3ae',
+    text: '#1f4d36',
   },
   amber: {
-    bg: '#fffbeb',
-    border: '#fde68a',
-    text: '#92400e',
+    bg: '#fbf0e1',
+    border: '#e8c494',
+    text: '#5c4318',
   },
   purple: {
-    bg: '#f5f3ff',
-    border: '#ddd6fe',
-    text: '#5b21b6',
+    bg: '#f2f3e8',
+    border: '#c4c9a6',
+    text: '#3f4722',
   },
   rose: {
-    bg: '#fff1f2',
-    border: '#fecdd3',
-    text: '#9f1239',
+    bg: '#f9ebe7',
+    border: '#e5b8ad',
+    text: '#6e2c21',
   },
   teal: {
-    bg: '#f0fdfa',
-    border: '#99f6e4',
-    text: '#115e59',
+    bg: '#e8f3f1',
+    border: '#98c7be',
+    text: '#03403a',
   },
 };
 
