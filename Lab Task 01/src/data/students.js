@@ -1,8 +1,8 @@
-// Sample student records for the static dashboard UI
+// Sample student records for the Student Dashboard
 
 export const STUDENTS = [
   {
-    id: '22-48102-2',
+    id: '22481022',
     name: 'Amina Rahman',
     avatar: '/avatars/student-1.svg',
     gpa: 3.88,
@@ -16,7 +16,7 @@ export const STUDENTS = [
     ],
   },
   {
-    id: '22-48319-2',
+    id: '22483192',
     name: 'Tariq Hassan',
     avatar: '/avatars/student-2.svg',
     gpa: 3.74,
@@ -29,7 +29,7 @@ export const STUDENTS = [
     ],
   },
   {
-    id: '23-50144-1',
+    id: '23501441',
     name: 'Nadia Karim',
     avatar: '/avatars/student-3.svg',
     gpa: 3.92,
@@ -43,7 +43,7 @@ export const STUDENTS = [
     ],
   },
   {
-    id: '22-47905-3',
+    id: '22479053',
     name: 'Farhan Chowdhury',
     avatar: '/avatars/student-4.svg',
     gpa: 3.55,
@@ -56,7 +56,7 @@ export const STUDENTS = [
     ],
   },
   {
-    id: '23-51208-1',
+    id: '23512081',
     name: 'Sadia Islam',
     avatar: '/avatars/student-5.svg',
     gpa: 3.81,
@@ -69,7 +69,7 @@ export const STUDENTS = [
     ],
   },
   {
-    id: '23-50876-2',
+    id: '23508762',
     name: 'Rafiul Alam',
     avatar: '/avatars/student-6.svg',
     gpa: 3.67,
