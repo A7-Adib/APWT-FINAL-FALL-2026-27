@@ -1,16 +1,16 @@
-import { useId } from 'react';
+import { useContext, useId } from 'react';
 import PropTypes from 'prop-types';
+import { StudentContext } from '../context/StudentContext.jsx';
 
 /**
- * Reusable live search input for filtering dashboard items.
+ * Reusable live search input backed by StudentContext.
  */
 export default function SearchBar({
-  query,
-  onQueryChange,
   label = 'Search Students',
   placeholder = 'Search by name or major...',
 }) {
   const inputId = useId();
+  const { searchQuery, setSearchQuery } = useContext(StudentContext);
 
   return (
     <div className="search-bar">
@@ -37,17 +37,17 @@ export default function SearchBar({
           id={inputId}
           type="search"
           className="search-bar__input"
-          value={query}
-          onChange={(event) => onQueryChange(event.target.value)}
+          value={searchQuery}
+          onChange={(event) => setSearchQuery(event.target.value)}
           placeholder={placeholder}
           autoComplete="off"
         />
 
-        {query && (
+        {searchQuery && (
           <button
             type="button"
             className="search-bar__clear"
-            onClick={() => onQueryChange('')}
+            onClick={() => setSearchQuery('')}
             aria-label="Clear search query"
           >
             Clear
@@ -59,8 +59,6 @@ export default function SearchBar({
 }
 
 SearchBar.propTypes = {
-  query: PropTypes.string.isRequired,
-  onQueryChange: PropTypes.func.isRequired,
   label: PropTypes.string,
   placeholder: PropTypes.string,
 };

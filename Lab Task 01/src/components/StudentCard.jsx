@@ -1,10 +1,11 @@
-import { useState } from 'react';
+import { useContext } from 'react';
 import PropTypes from 'prop-types';
+import { StudentContext } from '../context/StudentContext.jsx';
 import StatBadge from './StatBadge.jsx';
 import CourseTag from './CourseTag.jsx';
 
 /**
- * Displays an individual student's profile summary, favorite toggle, metrics, and courses.
+ * Displays an individual student's profile summary, favorite toggle, courses, and remove action.
  */
 export default function StudentCard({
   name,
@@ -14,18 +15,9 @@ export default function StudentCard({
   major,
   credits = 0,
   courses = [],
-  initialFavorite = false,
-  onFavoriteToggle,
 }) {
-  const [isFavorite, setIsFavorite] = useState(initialFavorite);
-
-  function handleFavoriteClick() {
-    const nextFavorite = !isFavorite;
-    setIsFavorite(nextFavorite);
-    if (onFavoriteToggle) {
-      onFavoriteToggle(id, nextFavorite);
-    }
-  }
+  const { favoriteIds, toggleFavorite, removeStudent } = useContext(StudentContext);
+  const isFavorite = favoriteIds.includes(id);
 
   const cardClassName = isFavorite
     ? 'student-card student-card--favorite'
@@ -56,7 +48,7 @@ export default function StudentCard({
           className={buttonClassName}
           aria-pressed={isFavorite}
           aria-label={`Favorite ${name}`}
-          onClick={handleFavoriteClick}
+          onClick={() => toggleFavorite(id)}
         >
           <svg
             className="favorite-toggle__icon"
@@ -82,15 +74,30 @@ export default function StudentCard({
       <div className="student-card__courses">
         <h4 className="student-card__courses-label">Enrolled Courses</h4>
         <div className="course-tag-list">
-          {courses.map((course) => (
-            <CourseTag
-              key={course.courseName}
-              courseName={course.courseName}
-              color={course.color}
-            />
-          ))}
+          {courses.length > 0 ? (
+            courses.map((course) => (
+              <CourseTag
+                key={course.courseName}
+                courseName={course.courseName}
+                color={course.color}
+              />
+            ))
+          ) : (
+            <span className="section-subtitle">No courses listed</span>
+          )}
         </div>
       </div>
+
+      <footer className="student-card__footer">
+        <button
+          type="button"
+          className="remove-student-btn"
+          aria-label={`Remove Student ${name}`}
+          onClick={() => removeStudent(id)}
+        >
+          Remove Student
+        </button>
+      </footer>
     </article>
   );
 }
@@ -108,6 +115,4 @@ StudentCard.propTypes = {
       color: PropTypes.string,
     })
   ),
-  initialFavorite: PropTypes.bool,
-  onFavoriteToggle: PropTypes.func,
 };

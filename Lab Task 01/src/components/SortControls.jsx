@@ -1,5 +1,6 @@
-import { useId } from 'react';
+import { useContext, useId } from 'react';
 import PropTypes from 'prop-types';
+import { StudentContext } from '../context/StudentContext.jsx';
 
 const DEFAULT_SORT_OPTIONS = [
   { value: 'default', label: 'Default' },
@@ -8,14 +9,11 @@ const DEFAULT_SORT_OPTIONS = [
 ];
 
 /**
- * Reusable button group for switching the active student list sort order.
+ * Reusable button group for switching the active student list sort order via StudentContext.
  */
-export default function SortControls({
-  sortBy,
-  onSortChange,
-  options = DEFAULT_SORT_OPTIONS,
-}) {
+export default function SortControls({ options = DEFAULT_SORT_OPTIONS }) {
   const groupLabelId = useId();
+  const { sortBy, setSortBy } = useContext(StudentContext);
 
   return (
     <div className="sort-controls">
@@ -33,7 +31,7 @@ export default function SortControls({
             type="button"
             className="sort-controls__btn"
             aria-pressed={sortBy === option.value}
-            onClick={() => onSortChange(option.value)}
+            onClick={() => setSortBy(option.value)}
           >
             {option.label}
           </button>
@@ -44,8 +42,6 @@ export default function SortControls({
 }
 
 SortControls.propTypes = {
-  sortBy: PropTypes.string.isRequired,
-  onSortChange: PropTypes.func.isRequired,
   options: PropTypes.arrayOf(
     PropTypes.shape({
       value: PropTypes.string.isRequired,
