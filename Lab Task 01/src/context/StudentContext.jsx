@@ -2,7 +2,7 @@ import { createContext, useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
 import { STUDENTS } from '../data/students.js';
 
-const STUDENTS_STORAGE_KEY = 'student_dashboard_students_v1';
+const STUDENTS_STORAGE_KEY = 'student_dashboard_students_v2';
 const FAVORITES_STORAGE_KEY = 'student_dashboard_favorites_v1';
 const FETCH_DELAY_MS = 1500;
 

@@ -2,7 +2,7 @@
 
 export const STUDENTS = [
   {
-    id: '22481022',
+    id: '22-48102-2',
     name: 'Amina Rahman',
     avatar: '/avatars/student-1.svg',
     gpa: 3.88,
@@ -16,7 +16,7 @@ export const STUDENTS = [
     ],
   },
   {
-    id: '22483192',
+    id: '22-48319-2',
     name: 'Tariq Hassan',
     avatar: '/avatars/student-2.svg',
     gpa: 3.74,
@@ -29,7 +29,7 @@ export const STUDENTS = [
     ],
   },
   {
-    id: '23501441',
+    id: '23-50144-1',
     name: 'Nadia Karim',
     avatar: '/avatars/student-3.svg',
     gpa: 3.92,
@@ -43,7 +43,7 @@ export const STUDENTS = [
     ],
   },
   {
-    id: '22479053',
+    id: '22-47905-3',
     name: 'Farhan Chowdhury',
     avatar: '/avatars/student-4.svg',
     gpa: 3.55,
@@ -56,7 +56,7 @@ export const STUDENTS = [
     ],
   },
   {
-    id: '23512081',
+    id: '23-51208-1',
     name: 'Sadia Islam',
     avatar: '/avatars/student-5.svg',
     gpa: 3.81,
@@ -69,7 +69,7 @@ export const STUDENTS = [
     ],
   },
   {
-    id: '23508762',
+    id: '23-50876-2',
     name: 'Rafiul Alam',
     avatar: '/avatars/student-6.svg',
     gpa: 3.67,

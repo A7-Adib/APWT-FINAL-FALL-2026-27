@@ -6,7 +6,7 @@ A full-featured React Student Dashboard built progressively across three labs, c
 
 - **ThemeContext (Light / Dark Mode)** — `ThemeProvider` manages global light/dark theme state and syncs it with `:root[data-theme]` and `localStorage`; toggled from `DashboardHeader`.
 - **StudentContext & Persistence** — `StudentProvider` manages students, search query, sort order, favorites, `addStudent`, and `removeStudent`, persisting changes to `localStorage` and rehydrating on load after the simulated 1.5s fetch.
-- **Validated Registration Form (`AddStudentForm`)** — Validates Full Name (required), Student ID (unique and numeric), Major (required), and GPA (`0.0–4.0`), displaying inline field errors, resetting on valid submit, and auto-dismissing a success toast after 3 seconds.
+- **Validated Registration Form (`AddStudentForm`)** — Validates Full Name (required), Student ID (unique, `XX-XXXXX-X` format), Major (required), and GPA (`0.0–4.0`), displaying inline field errors, resetting on valid submit, and auto-dismissing a success toast after 3 seconds.
 - **Live Search & Sort Controls** — `SearchBar` and `SortControls` consume `StudentContext` directly via `useContext` without prop drilling.
 - **Student Cards & Actions** — `StudentCard` displays student info, `StatBadge` metrics, `CourseTag` pills, a Favorite toggle reflected in `DashboardHeader`, and a Remove Student button.
 - **Dynamic Tab Title** — Updates `document.title` via `useEffect` to match the displayed student count.

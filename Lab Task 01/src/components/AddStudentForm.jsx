@@ -28,8 +28,8 @@ function validateFields(values, existingStudents) {
 
   if (!trimmedId) {
     errors.id = 'Student ID is required.';
-  } else if (!/^\d+$/.test(trimmedId)) {
-    errors.id = 'Student ID must be numeric (digits only).';
+  } else if (!/^\d{2}-\d{5}-\d$/.test(trimmedId)) {
+    errors.id = 'Student ID must match the XX-XXXXX-X format (e.g., 23-51311-1).';
   } else if (existingStudents.some((student) => student.id === trimmedId)) {
     errors.id = 'A student with this ID already exists.';
   }
@@ -234,12 +234,12 @@ export default function AddStudentForm({ title = 'Add New Student' }) {
               id={`${baseId}-id`}
               name="id"
               type="text"
-              inputMode="numeric"
+              inputMode="text"
               className="form-field__input"
               value={values.id}
               onChange={handleChange}
               onBlur={handleBlur}
-              placeholder="e.g., 24510982"
+              placeholder="e.g., 23-51311-1"
               autoComplete="off"
               autoCorrect="off"
               spellCheck={false}
@@ -250,7 +250,7 @@ export default function AddStudentForm({ title = 'Add New Student' }) {
               }
             />
             <p id={`${baseId}-id-hint`} className="form-field__hint">
-              Unique numeric identifier (digits only).
+              Unique student ID in XX-XXXXX-X format (e.g., 23-51311-1).
             </p>
             {errors.id && (
               <p id={`${baseId}-id-err`} className="form-field__error">
