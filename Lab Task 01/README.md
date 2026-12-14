@@ -1,24 +1,28 @@
-# Student Dashboard — Lab 01 & Lab 02
+# Student Dashboard — Labs 01, 02 & 03
 
-An interactive Student Dashboard built with React functional components, hooks (`useState`, `useEffect`), `PropTypes` validation, and custom CSS design tokens styled with a Luxury Emerald & Champagne palette (`#03403A`, `#04BF9D`, `#50592E`, `#F2CA99`, `#262626`).
+A full-featured React Student Dashboard built progressively across three labs, combining reusable components, `PropTypes` validation, hooks (`useState`, `useEffect`), global state with Context API, validated form submission, `localStorage` persistence, and a Luxury Emerald & Champagne light/dark theme (`#03403A`, `#04BF9D`, `#50592E`, `#F2CA99`, `#262626`).
 
 ## Features
 
-- **Simulated API Fetch** — Loads student records asynchronously via `useEffect` and `setTimeout` (1.5 seconds) with cleanup and a loading spinner.
-- **Live Search** — Filters students in real time by name or major via the `SearchBar` component.
-- **Sort Controls** — Sorts displayed students by Default order, Name (A–Z), or GPA (High–Low) via `SortControls`.
-- **Favorites & Lifted State** — Each `StudentCard` manages its favorite toggle state and reports updates to `App` to show the total favorite count in `DashboardHeader`.
-- **Dynamic Tab Title** — Updates `document.title` via `useEffect` to reflect the currently displayed student count.
+- **ThemeContext (Light / Dark Mode)** — `ThemeProvider` manages global light/dark theme state and syncs it with `:root[data-theme]` and `localStorage`; toggled from `DashboardHeader`.
+- **StudentContext & Persistence** — `StudentProvider` manages students, search query, sort order, favorites, `addStudent`, and `removeStudent`, persisting changes to `localStorage` and rehydrating on load after the simulated 1.5s fetch.
+- **Validated Registration Form (`AddStudentForm`)** — Validates Full Name (required), Student ID (unique and numeric), Major (required), and GPA (`0.0–4.0`), displaying inline field errors, resetting on valid submit, and auto-dismissing a success toast after 3 seconds.
+- **Live Search & Sort Controls** — `SearchBar` and `SortControls` consume `StudentContext` directly via `useContext` without prop drilling.
+- **Student Cards & Actions** — `StudentCard` displays student info, `StatBadge` metrics, `CourseTag` pills, a Favorite toggle reflected in `DashboardHeader`, and a Remove Student button.
+- **Dynamic Tab Title** — Updates `document.title` via `useEffect` to match the displayed student count.
 
-## Components
+## Project Structure
 
-- `DashboardHeader` (`src/components/DashboardHeader.jsx`) — Displays dashboard branding, navigation bar, and total favorites counter.
-- `SearchBar` (`src/components/SearchBar.jsx`) — Controlled live search input with clear action.
-- `SortControls` (`src/components/SortControls.jsx`) — Accessible sort button group.
-- `StatBadge` (`src/components/StatBadge.jsx`) — Displays a label-value metric pair in both the Cohort Overview and inside each `StudentCard`.
-- `CourseTag` (`src/components/CourseTag.jsx`) — Renders color-coded enrolled course pills.
-- `StudentCard` (`src/components/StudentCard.jsx`) — Displays student avatar, details, favorite toggle, GPA/credits, and enrolled courses.
-- `App` (`src/App.jsx`) — Manages state, simulated fetching, derived filtering/sorting, and page composition.
+- `src/context/ThemeContext.jsx` — Light/dark `ThemeContext` and `ThemeProvider`.
+- `src/context/StudentContext.jsx` — Global `StudentContext`, `StudentProvider`, and `localStorage` sync.
+- `src/components/DashboardHeader.jsx` — Branding, navigation, favorite counter, and theme toggle.
+- `src/components/AddStudentForm.jsx` — Registration form with inline validation and 3s success toast.
+- `src/components/SearchBar.jsx` — Context-backed live search input.
+- `src/components/SortControls.jsx` — Context-backed sort controls (`Default`, `Name (A–Z)`, `GPA (High–Low)`).
+- `src/components/StudentCard.jsx` — Student profile card with Favorite and Remove actions.
+- `src/components/StatBadge.jsx` — Reusable metric badge.
+- `src/components/CourseTag.jsx` — Reusable course pill badge.
+- `src/styles/dashboard.css` — Custom CSS tokens for light and dark Luxury themes.
 
 ## Running Locally
 

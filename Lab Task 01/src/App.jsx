@@ -1,7 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useContext, useEffect } from 'react';
 import PropTypes from 'prop-types';
+import { ThemeContext, ThemeProvider } from './context/ThemeContext.jsx';
+import { StudentContext, StudentProvider } from './context/StudentContext.jsx';
 import DashboardHeader from './components/DashboardHeader.jsx';
 import StatBadge from './components/StatBadge.jsx';
+import AddStudentForm from './components/AddStudentForm.jsx';
 import SearchBar from './components/SearchBar.jsx';
 import SortControls from './components/SortControls.jsx';
 import StudentCard from './components/StudentCard.jsx';
@@ -9,12 +12,10 @@ import { STUDENTS } from './data/students.js';
 
 const NAV_LINKS = [
   { label: 'Overview', href: '#overview', active: true },
+  { label: 'Add Student', href: '#register', active: false },
   { label: 'Students', href: '#students', active: false },
-  { label: 'Courses', href: '#courses', active: false },
   { label: 'Academic Term', href: '#term', active: false },
 ];
-
-const FETCH_DELAY_MS = 1500;
 
 /**
  * Computes summary metrics for the dashboard overview strip.
@@ -40,51 +41,17 @@ function buildOverviewStats(students) {
 }
 
 /**
- * Returns a sorted copy of the filtered student array based on the active sort mode.
+ * Inner dashboard layout consuming ThemeContext and StudentContext.
  */
-function sortStudents(students, sortBy) {
-  if (sortBy === 'name-asc') {
-    return [...students].sort((a, b) => a.name.localeCompare(b.name));
-  }
-  if (sortBy === 'gpa-desc') {
-    return [...students].sort((a, b) => b.gpa - a.gpa);
-  }
-  return students;
-}
-
-/**
- * Root application component managing simulated fetching, search, sorting, and favorites.
- */
-export default function App({ initialStudents = STUDENTS }) {
-  const [students, setStudents] = useState([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [searchQuery, setSearchQuery] = useState('');
-  const [sortBy, setSortBy] = useState('default');
-  const [favoriteIds, setFavoriteIds] = useState([]);
-
-  // Simulate an asynchronous API fetch on mount
-  useEffect(() => {
-    const timerId = setTimeout(() => {
-      setStudents(initialStudents);
-      setIsLoading(false);
-    }, FETCH_DELAY_MS);
-
-    return () => clearTimeout(timerId);
-  }, [initialStudents]);
-
-  // Derive filtered and sorted student lists from state
-  const normalizedQuery = searchQuery.trim().toLowerCase();
-  const filteredStudents = students.filter((student) => {
-    if (!normalizedQuery) {
-      return true;
-    }
-    return (
-      student.name.toLowerCase().includes(normalizedQuery) ||
-      student.major.toLowerCase().includes(normalizedQuery)
-    );
-  });
-
-  const displayedStudents = sortStudents(filteredStudents, sortBy);
+function DashboardContent() {
+  const { theme } = useContext(ThemeContext);
+  const {
+    students,
+    filteredStudents,
+    displayedStudents,
+    isLoading,
+    setSearchQuery,
+  } = useContext(StudentContext);
 
   // Sync the browser tab title with the current displayed student count
   useEffect(() => {
@@ -98,24 +65,16 @@ export default function App({ initialStudents = STUDENTS }) {
     document.title = `Dashboard — ${count} ${noun}`;
   }, [isLoading, filteredStudents.length]);
 
-  function handleFavoriteToggle(studentId, isNowFavorite) {
-    setFavoriteIds((prevIds) => {
-      if (isNowFavorite) {
-        return prevIds.includes(studentId) ? prevIds : [...prevIds, studentId];
-      }
-      return prevIds.filter((id) => id !== studentId);
-    });
-  }
-
   const overviewStats = buildOverviewStats(students);
+  const shellClassName =
+    theme === 'dark' ? 'app-shell theme-dark' : 'app-shell';
 
   return (
-    <div className="app-shell">
+    <div className={shellClassName}>
       <DashboardHeader
         title="Student Dashboard"
         tagline="Fall 2026–27 Academic Cohort & Course Enrollment Overview"
         navLinks={NAV_LINKS}
-        favoriteCount={favoriteIds.length}
       />
 
       <main className="dashboard-main">
@@ -141,6 +100,8 @@ export default function App({ initialStudents = STUDENTS }) {
           </div>
         </section>
 
+        <AddStudentForm />
+
         <section id="students" className="roster-section">
           <div className="roster-header">
             <div>
@@ -155,8 +116,8 @@ export default function App({ initialStudents = STUDENTS }) {
             </div>
 
             <div className="dashboard-controls">
-              <SearchBar query={searchQuery} onQueryChange={setSearchQuery} />
-              <SortControls sortBy={sortBy} onSortChange={setSortBy} />
+              <SearchBar />
+              <SortControls />
             </div>
           </div>
 
@@ -169,6 +130,13 @@ export default function App({ initialStudents = STUDENTS }) {
             >
               <div className="loading-spinner" aria-hidden="true" />
               <p className="loading-state__text">Loading student records...</p>
+            </div>
+          ) : students.length === 0 ? (
+            <div className="empty-state">
+              <p className="empty-state__text">No students in the roster</p>
+              <p className="empty-state__hint">
+                Use the registration form above to add a new student.
+              </p>
             </div>
           ) : displayedStudents.length === 0 ? (
             <div className="empty-state">
@@ -196,8 +164,6 @@ export default function App({ initialStudents = STUDENTS }) {
                   major={student.major}
                   credits={student.credits}
                   courses={student.courses}
-                  initialFavorite={favoriteIds.includes(student.id)}
-                  onFavoriteToggle={handleFavoriteToggle}
                 />
               ))}
             </div>
@@ -206,10 +172,23 @@ export default function App({ initialStudents = STUDENTS }) {
       </main>
 
       <footer id="term" className="dashboard-footer">
-        <span>APWT Fall 2026–27 — Interactive Student Dashboard (Lab 01 &amp; Lab 02)</span>
+        <span>APWT Fall 2026–27 — Student Dashboard (Labs 01–03)</span>
         <span>Luxury Emerald &amp; Champagne Theme</span>
       </footer>
     </div>
+  );
+}
+
+/**
+ * Root application component wrapping the dashboard in ThemeProvider and StudentProvider.
+ */
+export default function App({ initialStudents = STUDENTS }) {
+  return (
+    <ThemeProvider>
+      <StudentProvider initialStudents={initialStudents}>
+        <DashboardContent />
+      </StudentProvider>
+    </ThemeProvider>
   );
 }
 
