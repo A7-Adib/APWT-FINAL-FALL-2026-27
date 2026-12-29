@@ -55,7 +55,7 @@ export default async function ProductDetailsPage({
               Price
             </dt>
             <dd className="mt-1 text-sm text-zinc-900">
-              ${product.price.toFixed(2)}
+              ${Number(product.price).toFixed(2)}
             </dd>
           </div>
 

@@ -28,7 +28,7 @@ export default function ProductCard({ product }: ProductCardProps) {
       </p>
 
       <div className={styles.meta}>
-        <span>Price: ${product.price.toFixed(2)}</span>
+        <span>Price: ${Number(product.price).toFixed(2)}</span>
         <span>Stock: {product.stock}</span>
       </div>
 
