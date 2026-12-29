@@ -130,11 +130,20 @@ export default function ProductsPage() {
 
   return (
     <main className="mx-auto max-w-6xl px-6 py-10">
-      <div className="mb-6">
-        <h1 className="text-3xl font-bold text-zinc-900">Products</h1>
-        <p className="mt-2 text-zinc-600">
-          Manage and search products from the NestJS inventory API.
-        </p>
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 className="text-3xl font-bold text-zinc-900">Products</h1>
+          <p className="mt-2 text-zinc-600">
+            Manage and search products from the NestJS inventory API.
+          </p>
+        </div>
+
+        <Link
+          href="/products/new"
+          className="rounded-md bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700"
+        >
+          Add Product
+        </Link>
       </div>
 
       {categories.length > 0 && (
