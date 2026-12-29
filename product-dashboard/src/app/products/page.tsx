@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
+import Link from "next/link";
 import axios from "axios";
 import ProductCard from "@/custom_components/ProductCard";
 import type { Product } from "@/types/product";
@@ -123,6 +124,10 @@ export default function ProductsPage() {
     }
   }
 
+  const categories = Array.from(
+    new Set(products.map((product) => product.category))
+  );
+
   return (
     <main className="mx-auto max-w-6xl px-6 py-10">
       <div className="mb-6">
@@ -131,6 +136,21 @@ export default function ProductsPage() {
           Manage and search products from the NestJS inventory API.
         </p>
       </div>
+
+      {categories.length > 0 && (
+        <div className="mb-6 flex flex-wrap items-center gap-2">
+          <span className="text-sm font-medium text-zinc-600">Categories:</span>
+          {categories.map((category) => (
+            <Link
+              key={category}
+              href={`/products/category/${encodeURIComponent(category)}`}
+              className="rounded-full border border-zinc-300 bg-white px-3 py-1 text-xs font-medium text-zinc-700 hover:bg-zinc-100"
+            >
+              {category}
+            </Link>
+          ))}
+        </div>
+      )}
 
       <form onSubmit={handleSearch} className="mb-8 flex flex-wrap gap-3">
         <label htmlFor="product-search" className="sr-only">

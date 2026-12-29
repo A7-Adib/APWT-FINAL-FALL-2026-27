@@ -1,0 +1,133 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { useParams } from "next/navigation";
+import axios from "axios";
+import ProductCard from "@/custom_components/ProductCard";
+import type { Product } from "@/types/product";
+
+const API_BASE_URL = "http://localhost:4000";
+
+function sortNewestFirst(items: Product[]): Product[] {
+  return [...items].sort((a, b) => {
+    const timeDiff =
+      new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+    if (!Number.isNaN(timeDiff) && timeDiff !== 0) {
+      return timeDiff;
+    }
+    return b.id - a.id;
+  });
+}
+
+function extractProductList(payload: unknown): Product[] {
+  if (Array.isArray(payload)) {
+    return payload as Product[];
+  }
+  if (
+    payload &&
+    typeof payload === "object" &&
+    "data" in payload &&
+    Array.isArray((payload as { data: unknown }).data)
+  ) {
+    return (payload as { data: Product[] }).data;
+  }
+  return [];
+}
+
+function getErrorMessage(error: unknown, fallback: string): string {
+  if (axios.isAxiosError(error)) {
+    const message = error.response?.data?.message;
+    if (Array.isArray(message)) {
+      return message.join(", ");
+    }
+    if (typeof message === "string" && message.trim()) {
+      return message;
+    }
+    if (error.message) {
+      return error.message;
+    }
+  }
+  return fallback;
+}
+
+export default function CategoryProductsPage() {
+  const params = useParams<{ category: string }>();
+  const rawCategory = params?.category ?? "";
+  const categoryName = decodeURIComponent(rawCategory);
+
+  const [products, setProducts] = useState<Product[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!categoryName) {
+      return;
+    }
+
+    let active = true;
+
+    async function loadCategoryProducts() {
+      try {
+        const response = await axios.get(
+          `${API_BASE_URL}/products/category/${encodeURIComponent(categoryName)}`
+        );
+        if (!active) {
+          return;
+        }
+        const list = extractProductList(response.data);
+        setProducts(sortNewestFirst(list));
+      } catch (err) {
+        if (!active) {
+          return;
+        }
+        setError(getErrorMessage(err, "Failed to load category products."));
+      } finally {
+        if (active) {
+          setLoading(false);
+        }
+      }
+    }
+
+    loadCategoryProducts();
+
+    return () => {
+      active = false;
+    };
+  }, [categoryName]);
+
+  return (
+    <main className="mx-auto max-w-6xl px-6 py-10">
+      <div className="mb-6">
+        <Link
+          href="/products"
+          className="text-sm font-medium text-blue-600 hover:underline"
+        >
+          Back to products
+        </Link>
+        <h1 className="mt-3 text-3xl font-bold text-zinc-900">
+          Category: {categoryName}
+        </h1>
+      </div>
+
+      {loading ? (
+        <p className="text-zinc-600">Loading...</p>
+      ) : error ? (
+        <div
+          role="alert"
+          className="rounded-md border border-red-300 bg-red-50 p-4 text-sm text-red-800"
+        >
+          {error}
+        </div>
+      ) : products.length === 0 ? (
+        <p className="text-zinc-600">No products yet</p>
+      ) : (
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {products.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
+        </div>
+      )}
+    </main>
+  );
+}
