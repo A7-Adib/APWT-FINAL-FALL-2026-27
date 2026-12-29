@@ -1,21 +1,175 @@
+"use client";
+
+import { useEffect, useState, type FormEvent } from "react";
+import axios from "axios";
 import ProductCard from "@/custom_components/ProductCard";
-import { products } from "@/data/products";
+import type { Product } from "@/types/product";
+
+const API_BASE_URL = "http://localhost:4000";
+
+function sortNewestFirst(items: Product[]): Product[] {
+  return [...items].sort((a, b) => {
+    const timeDiff =
+      new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+    if (!Number.isNaN(timeDiff) && timeDiff !== 0) {
+      return timeDiff;
+    }
+    return b.id - a.id;
+  });
+}
+
+function extractProductList(payload: unknown): Product[] {
+  if (Array.isArray(payload)) {
+    return payload as Product[];
+  }
+  if (
+    payload &&
+    typeof payload === "object" &&
+    "data" in payload &&
+    Array.isArray((payload as { data: unknown }).data)
+  ) {
+    return (payload as { data: Product[] }).data;
+  }
+  return [];
+}
+
+function getErrorMessage(error: unknown, fallback: string): string {
+  if (axios.isAxiosError(error)) {
+    const message = error.response?.data?.message;
+    if (Array.isArray(message)) {
+      return message.join(", ");
+    }
+    if (typeof message === "string" && message.trim()) {
+      return message;
+    }
+    if (error.message) {
+      return error.message;
+    }
+  }
+  return fallback;
+}
 
 export default function ProductsPage() {
+  const [products, setProducts] = useState<Product[]>([]);
+  const [keyword, setKeyword] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  async function fetchAllProducts() {
+    setLoading(true);
+    setError(null);
+    try {
+      const response = await axios.get(`${API_BASE_URL}/products`);
+      const list = extractProductList(response.data);
+      setProducts(sortNewestFirst(list));
+    } catch (err) {
+      setError(getErrorMessage(err, "Failed to load products."));
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  useEffect(() => {
+    let active = true;
+
+    async function loadInitialProducts() {
+      try {
+        const response = await axios.get(`${API_BASE_URL}/products`);
+        if (!active) {
+          return;
+        }
+        const list = extractProductList(response.data);
+        setProducts(sortNewestFirst(list));
+      } catch (err) {
+        if (!active) {
+          return;
+        }
+        setError(getErrorMessage(err, "Failed to load products."));
+      } finally {
+        if (active) {
+          setLoading(false);
+        }
+      }
+    }
+
+    loadInitialProducts();
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  async function handleSearch(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const trimmed = keyword.trim();
+
+    if (!trimmed) {
+      await fetchAllProducts();
+      return;
+    }
+
+    setLoading(true);
+    setError(null);
+    try {
+      const response = await axios.get(`${API_BASE_URL}/products/search`, {
+        params: { keyword: trimmed },
+      });
+      const list = extractProductList(response.data);
+      setProducts(sortNewestFirst(list));
+    } catch (err) {
+      setError(getErrorMessage(err, "Failed to search products."));
+    } finally {
+      setLoading(false);
+    }
+  }
+
   return (
     <main className="mx-auto max-w-6xl px-6 py-10">
-      <div className="mb-8">
+      <div className="mb-6">
         <h1 className="text-3xl font-bold text-zinc-900">Products</h1>
         <p className="mt-2 text-zinc-600">
-          Browse all {products.length} products in the inventory.
+          Manage and search products from the NestJS inventory API.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {products.map((product) => (
-          <ProductCard key={product.id} product={product} />
-        ))}
-      </div>
+      <form onSubmit={handleSearch} className="mb-8 flex flex-wrap gap-3">
+        <label htmlFor="product-search" className="sr-only">
+          Search products
+        </label>
+        <input
+          id="product-search"
+          type="text"
+          value={keyword}
+          onChange={(event) => setKeyword(event.target.value)}
+          placeholder="Search products by keyword..."
+          className="flex-1 min-w-[220px] rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 focus:border-blue-600 focus:outline-none"
+        />
+        <button
+          type="submit"
+          className="rounded-md bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700"
+        >
+          Search
+        </button>
+      </form>
+
+      {loading ? (
+        <p className="text-zinc-600">Loading...</p>
+      ) : error ? (
+        <div
+          role="alert"
+          className="rounded-md border border-red-300 bg-red-50 p-4 text-sm text-red-800"
+        >
+          {error}
+        </div>
+      ) : products.length === 0 ? (
+        <p className="text-zinc-600">No products yet</p>
+      ) : (
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {products.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
+        </div>
+      )}
     </main>
   );
 }
