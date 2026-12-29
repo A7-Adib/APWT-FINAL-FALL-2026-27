@@ -96,6 +96,12 @@ export default function CategoryProductsPage() {
     };
   }, [categoryName]);
 
+  function handleProductUpdated(updated: Product) {
+    setProducts((prev) =>
+      prev.map((item) => (item.id === updated.id ? updated : item))
+    );
+  }
+
   return (
     <main className="mx-auto max-w-6xl px-6 py-10">
       <div className="mb-6">
@@ -124,7 +130,11 @@ export default function CategoryProductsPage() {
       ) : (
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {products.map((product) => (
-            <ProductCard key={product.id} product={product} />
+            <ProductCard
+              key={product.id}
+              product={product}
+              onUpdated={handleProductUpdated}
+            />
           ))}
         </div>
       )}

@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import axios from "axios";
+import PriceStockForm from "@/custom_components/PriceStockForm";
 import type { Product } from "@/types/product";
 
 const API_BASE_URL = "http://localhost:4000";
@@ -27,6 +28,47 @@ export default function ProductDetailsPage() {
   const [product, setProduct] = useState<Product | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [toggleError, setToggleError] = useState<string | null>(null);
+  const [toggling, setToggling] = useState(false);
+
+  const fetchProduct = useCallback(async () => {
+    if (!id) {
+      return;
+    }
+    try {
+      const response = await axios.get(`${API_BASE_URL}/products/${id}`);
+      const item = extractProduct(response.data);
+      if (!item) {
+        setError("Product not found");
+      } else {
+        setProduct(item);
+        setError(null);
+      }
+    } catch (err) {
+      if (axios.isAxiosError(err)) {
+        const apiMessage = err.response?.data?.message;
+        const formattedMessage = Array.isArray(apiMessage)
+          ? apiMessage.join(", ")
+          : apiMessage;
+
+        if (err.response?.status === 404) {
+          setError(
+            typeof formattedMessage === "string" && formattedMessage.trim()
+              ? formattedMessage
+              : "Product not found"
+          );
+        } else {
+          setError(
+            typeof formattedMessage === "string" && formattedMessage.trim()
+              ? formattedMessage
+              : err.message || "Failed to load product."
+          );
+        }
+      } else {
+        setError("Failed to load product.");
+      }
+    }
+  }, [id]);
 
   useEffect(() => {
     if (!id) {
@@ -35,57 +77,53 @@ export default function ProductDetailsPage() {
 
     let active = true;
 
-    async function loadProduct() {
-      try {
-        const response = await axios.get(`${API_BASE_URL}/products/${id}`);
-        if (!active) {
-          return;
-        }
-        const item = extractProduct(response.data);
-        if (!item) {
-          setError("Product not found");
-        } else {
-          setProduct(item);
-        }
-      } catch (err) {
-        if (!active) {
-          return;
-        }
-        if (axios.isAxiosError(err)) {
-          const apiMessage = err.response?.data?.message;
-          const formattedMessage = Array.isArray(apiMessage)
-            ? apiMessage.join(", ")
-            : apiMessage;
-
-          if (err.response?.status === 404) {
-            setError(
-              typeof formattedMessage === "string" && formattedMessage.trim()
-                ? formattedMessage
-                : "Product not found"
-            );
-          } else {
-            setError(
-              typeof formattedMessage === "string" && formattedMessage.trim()
-                ? formattedMessage
-                : err.message || "Failed to load product."
-            );
-          }
-        } else {
-          setError("Failed to load product.");
-        }
-      } finally {
-        if (active) {
-          setLoading(false);
-        }
+    async function loadInitial() {
+      await fetchProduct();
+      if (active) {
+        setLoading(false);
       }
     }
 
-    loadProduct();
+    loadInitial();
 
     return () => {
       active = false;
     };
-  }, [id]);
+  }, [id, fetchProduct]);
+
+  async function handleToggleActive() {
+    if (!product) {
+      return;
+    }
+    setToggling(true);
+    setToggleError(null);
+    try {
+      const response = await axios.patch(
+        `${API_BASE_URL}/products/${product.id}/toggle`
+      );
+      const updated = extractProduct(response.data);
+      if (updated) {
+        setProduct(updated);
+      } else {
+        setProduct({ ...product, isActive: !product.isActive });
+      }
+    } catch (err) {
+      if (axios.isAxiosError(err)) {
+        const message = err.response?.data?.message;
+        setToggleError(
+          Array.isArray(message)
+            ? message.join(", ")
+            : typeof message === "string"
+              ? message
+              : err.message || "Failed to toggle product status."
+        );
+      } else {
+        setToggleError("Failed to toggle product status.");
+      }
+    } finally {
+      setToggling(false);
+    }
+  }
 
   return (
     <main className="mx-auto max-w-3xl px-6 py-10">
@@ -108,88 +146,117 @@ export default function ProductDetailsPage() {
           {error}
         </div>
       ) : product ? (
-        <article className="rounded-lg border border-zinc-200 bg-white p-6 shadow-sm">
-          <div className="flex items-start justify-between gap-4">
-            <div>
-              <h1 className="text-2xl font-bold text-zinc-900">
-                {product.name}
-              </h1>
-              <p className="mt-1 text-sm text-zinc-500">
-                Category: {product.category}
-              </p>
-            </div>
-            <span
-              className={
-                product.isActive
-                  ? "rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-800"
-                  : "rounded-full bg-zinc-100 px-3 py-1 text-xs font-semibold text-zinc-700"
-              }
-            >
-              {product.isActive ? "Active" : "Inactive"}
-            </span>
-          </div>
-
-          <dl className="mt-6 grid grid-cols-1 gap-4 border-t border-zinc-200 pt-6 sm:grid-cols-2">
-            <div>
-              <dt className="text-xs font-medium uppercase text-zinc-500">
-                ID
-              </dt>
-              <dd className="mt-1 text-sm text-zinc-900">{product.id}</dd>
-            </div>
-
-            <div>
-              <dt className="text-xs font-medium uppercase text-zinc-500">
-                Price
-              </dt>
-              <dd className="mt-1 text-sm text-zinc-900">
-                ${Number(product.price).toFixed(2)}
-              </dd>
+        <>
+          <article className="rounded-lg border border-zinc-200 bg-white p-6 shadow-sm">
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <div>
+                <h1 className="text-2xl font-bold text-zinc-900">
+                  {product.name}
+                </h1>
+                <p className="mt-1 text-sm text-zinc-500">
+                  Category: {product.category}
+                </p>
+              </div>
+              <div className="flex items-center gap-3">
+                <span
+                  className={
+                    product.isActive
+                      ? "rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-800"
+                      : "rounded-full bg-zinc-100 px-3 py-1 text-xs font-semibold text-zinc-700"
+                  }
+                >
+                  {product.isActive ? "Active" : "Inactive"}
+                </span>
+                <button
+                  type="button"
+                  onClick={handleToggleActive}
+                  disabled={toggling}
+                  className="rounded-md border border-zinc-300 bg-zinc-100 px-3 py-1.5 text-xs font-semibold text-zinc-800 hover:bg-zinc-200 disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  {toggling ? "Updating..." : "Toggle Active"}
+                </button>
+              </div>
             </div>
 
-            <div>
-              <dt className="text-xs font-medium uppercase text-zinc-500">
-                Stock
-              </dt>
-              <dd className="mt-1 text-sm text-zinc-900">{product.stock}</dd>
-            </div>
+            {toggleError && (
+              <div
+                role="alert"
+                className="mt-4 rounded-md border border-red-300 bg-red-50 p-3 text-sm text-red-800"
+              >
+                {toggleError}
+              </div>
+            )}
 
-            <div>
-              <dt className="text-xs font-medium uppercase text-zinc-500">
-                Status
-              </dt>
-              <dd className="mt-1 text-sm text-zinc-900">
-                {product.isActive ? "Active" : "Inactive"}
-              </dd>
-            </div>
+            <dl className="mt-6 grid grid-cols-1 gap-4 border-t border-zinc-200 pt-6 sm:grid-cols-2">
+              <div>
+                <dt className="text-xs font-medium uppercase text-zinc-500">
+                  ID
+                </dt>
+                <dd className="mt-1 text-sm text-zinc-900">{product.id}</dd>
+              </div>
 
-            <div className="sm:col-span-2">
-              <dt className="text-xs font-medium uppercase text-zinc-500">
-                Description
-              </dt>
-              <dd className="mt-1 text-sm text-zinc-900">
-                {product.description ?? "No description"}
-              </dd>
-            </div>
+              <div>
+                <dt className="text-xs font-medium uppercase text-zinc-500">
+                  Price
+                </dt>
+                <dd className="mt-1 text-sm text-zinc-900">
+                  ${Number(product.price).toFixed(2)}
+                </dd>
+              </div>
 
-            <div>
-              <dt className="text-xs font-medium uppercase text-zinc-500">
-                Created At
-              </dt>
-              <dd className="mt-1 text-sm text-zinc-900">
-                {product.createdAt}
-              </dd>
-            </div>
+              <div>
+                <dt className="text-xs font-medium uppercase text-zinc-500">
+                  Stock
+                </dt>
+                <dd className="mt-1 text-sm text-zinc-900">{product.stock}</dd>
+              </div>
 
-            <div>
-              <dt className="text-xs font-medium uppercase text-zinc-500">
-                Updated At
-              </dt>
-              <dd className="mt-1 text-sm text-zinc-900">
-                {product.updatedAt}
-              </dd>
-            </div>
-          </dl>
-        </article>
+              <div>
+                <dt className="text-xs font-medium uppercase text-zinc-500">
+                  Status
+                </dt>
+                <dd className="mt-1 text-sm text-zinc-900">
+                  {product.isActive ? "Active" : "Inactive"}
+                </dd>
+              </div>
+
+              <div className="sm:col-span-2">
+                <dt className="text-xs font-medium uppercase text-zinc-500">
+                  Description
+                </dt>
+                <dd className="mt-1 text-sm text-zinc-900">
+                  {product.description ?? "No description"}
+                </dd>
+              </div>
+
+              <div>
+                <dt className="text-xs font-medium uppercase text-zinc-500">
+                  Created At
+                </dt>
+                <dd className="mt-1 text-sm text-zinc-900">
+                  {product.createdAt}
+                </dd>
+              </div>
+
+              <div>
+                <dt className="text-xs font-medium uppercase text-zinc-500">
+                  Updated At
+                </dt>
+                <dd className="mt-1 text-sm text-zinc-900">
+                  {product.updatedAt}
+                </dd>
+              </div>
+            </dl>
+          </article>
+
+          <PriceStockForm
+            key={`${product.id}-${product.price}-${product.stock}`}
+            productId={product.id}
+            initialPrice={product.price}
+            initialStock={product.stock}
+            onUpdated={fetchProduct}
+          />
+        </>
       ) : null}
     </main>
   );

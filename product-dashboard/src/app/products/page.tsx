@@ -124,6 +124,12 @@ export default function ProductsPage() {
     }
   }
 
+  function handleProductUpdated(updated: Product) {
+    setProducts((prev) =>
+      prev.map((item) => (item.id === updated.id ? updated : item))
+    );
+  }
+
   const categories = Array.from(
     new Set(products.map((product) => product.category))
   );
@@ -195,7 +201,11 @@ export default function ProductsPage() {
       ) : (
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {products.map((product) => (
-            <ProductCard key={product.id} product={product} />
+            <ProductCard
+              key={product.id}
+              product={product}
+              onUpdated={handleProductUpdated}
+            />
           ))}
         </div>
       )}
