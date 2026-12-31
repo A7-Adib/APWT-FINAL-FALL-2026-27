@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import axios from "axios";
+import Button from "@/custom_components/Button";
 
 const API_BASE_URL = "http://localhost:4000";
 
@@ -123,13 +124,9 @@ export default function PriceStockForm({
         </div>
       </div>
 
-      <button
-        type="submit"
-        disabled={submitting}
-        className="rounded-md bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
-      >
+      <Button type="submit" variant="primary" disabled={submitting}>
         {submitting ? "Updating..." : "Update"}
-      </button>
+      </Button>
     </form>
   );
 }

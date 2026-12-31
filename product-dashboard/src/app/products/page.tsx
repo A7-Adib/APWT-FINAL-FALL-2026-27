@@ -3,6 +3,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import axios from "axios";
+import Button from "@/custom_components/Button";
 import ProductCard from "@/custom_components/ProductCard";
 import type { Product } from "@/types/product";
 
@@ -183,12 +184,9 @@ export default function ProductsPage() {
           placeholder="Search products by keyword..."
           className="flex-1 min-w-[220px] rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 focus:border-blue-600 focus:outline-none"
         />
-        <button
-          type="submit"
-          className="rounded-md bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700"
-        >
+        <Button type="submit" variant="primary">
           Search
-        </button>
+        </Button>
       </form>
 
       {loading ? (

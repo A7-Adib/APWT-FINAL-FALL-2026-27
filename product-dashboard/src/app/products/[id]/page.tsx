@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import axios from "axios";
+import Button from "@/custom_components/Button";
 import PriceStockForm from "@/custom_components/PriceStockForm";
 import type { Product } from "@/types/product";
 
@@ -167,14 +168,14 @@ export default function ProductDetailsPage() {
                 >
                   {product.isActive ? "Active" : "Inactive"}
                 </span>
-                <button
-                  type="button"
+                <Button
+                  variant="secondary"
                   onClick={handleToggleActive}
                   disabled={toggling}
-                  className="rounded-md border border-zinc-300 bg-zinc-100 px-3 py-1.5 text-xs font-semibold text-zinc-800 hover:bg-zinc-200 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="px-3 py-1.5 text-xs"
                 >
                   {toggling ? "Updating..." : "Toggle Active"}
-                </button>
+                </Button>
                 <Link
                   href={`/products/${product.id}/edit`}
                   className="rounded-md bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-700"
