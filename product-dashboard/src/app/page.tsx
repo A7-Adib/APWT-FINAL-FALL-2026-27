@@ -82,7 +82,7 @@ export default function HomePage() {
   return (
     <main className="mx-auto max-w-6xl px-6 py-10">
       <section className="mb-8">
-        <h1 className="text-3xl font-bold text-zinc-900">
+        <h1 className="text-4xl font-extrabold text-brand">
           Product Inventory Dashboard
         </h1>
         <p className="mt-2 text-zinc-600">
@@ -127,7 +127,7 @@ export default function HomePage() {
       <div className="mt-8">
         <Link
           href="/products"
-          className="inline-block rounded-md bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700"
+          className="inline-block rounded-md bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-dark"
         >
           Browse Products
         </Link>
