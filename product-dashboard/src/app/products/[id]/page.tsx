@@ -127,47 +127,52 @@ export default function ProductDetailsPage() {
   }
 
   return (
-    <main className="mx-auto max-w-3xl px-6 py-10">
+    <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-10">
       <div className="mb-6">
         <Link
           href="/products"
-          className="text-sm font-medium text-blue-600 hover:underline"
+          className="text-sm font-medium text-brand hover:text-brand-dark hover:underline dark:text-blue-400"
         >
           Back to products
         </Link>
       </div>
 
       {loading ? (
-        <p className="text-zinc-600">Loading...</p>
+        <p className="text-zinc-600 dark:text-zinc-400">Loading...</p>
       ) : error ? (
         <div
           role="alert"
-          className="rounded-md border border-red-300 bg-red-50 p-4 text-sm text-red-800"
+          className="rounded-md border border-red-300 bg-red-50 p-4 text-sm text-red-800 dark:border-red-800 dark:bg-red-950/50 dark:text-red-300"
         >
           {error}
         </div>
       ) : product ? (
         <>
-          <article className="rounded-lg border border-zinc-200 bg-white p-6 shadow-sm">
+          <article className="rounded-lg border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
-                <h1 className="text-2xl font-bold text-zinc-900">
+                <h1 className="text-2xl font-bold text-zinc-900 dark:text-zinc-100">
                   {product.name}
                 </h1>
-                <p className="mt-1 text-sm text-zinc-500">
+                <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
                   Category: {product.category}
                 </p>
               </div>
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-3">
                 <span
                   className={
                     product.isActive
-                      ? "rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-800"
-                      : "rounded-full bg-zinc-100 px-3 py-1 text-xs font-semibold text-zinc-700"
+                      ? "rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-800 dark:bg-green-950/60 dark:text-green-300"
+                      : "rounded-full bg-zinc-200 px-3 py-1 text-xs font-semibold text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
                   }
                 >
                   {product.isActive ? "Active" : "Inactive"}
                 </span>
+                {Number(product.stock) < 10 && (
+                  <span className="rounded-full bg-red-100 px-3 py-1 text-xs font-semibold text-red-700 dark:bg-red-950/60 dark:text-red-300">
+                    Low stock
+                  </span>
+                )}
                 <Button
                   variant="secondary"
                   onClick={handleToggleActive}
@@ -178,7 +183,7 @@ export default function ProductDetailsPage() {
                 </Button>
                 <Link
                   href={`/products/${product.id}/edit`}
-                  className="rounded-md bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-700"
+                  className="rounded-md bg-brand px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-dark"
                 >
                   Edit
                 </Link>
@@ -188,68 +193,72 @@ export default function ProductDetailsPage() {
             {toggleError && (
               <div
                 role="alert"
-                className="mt-4 rounded-md border border-red-300 bg-red-50 p-3 text-sm text-red-800"
+                className="mt-4 rounded-md border border-red-300 bg-red-50 p-3 text-sm text-red-800 dark:border-red-800 dark:bg-red-950/50 dark:text-red-300"
               >
                 {toggleError}
               </div>
             )}
 
-            <dl className="mt-6 grid grid-cols-1 gap-4 border-t border-zinc-200 pt-6 sm:grid-cols-2">
+            <dl className="mt-6 grid grid-cols-1 gap-4 border-t border-zinc-200 pt-6 sm:grid-cols-2 dark:border-zinc-800">
               <div>
-                <dt className="text-xs font-medium uppercase text-zinc-500">
+                <dt className="text-xs font-medium uppercase text-zinc-500 dark:text-zinc-400">
                   ID
                 </dt>
-                <dd className="mt-1 text-sm text-zinc-900">{product.id}</dd>
+                <dd className="mt-1 text-sm text-zinc-900 dark:text-zinc-100">
+                  {product.id}
+                </dd>
               </div>
 
               <div>
-                <dt className="text-xs font-medium uppercase text-zinc-500">
+                <dt className="text-xs font-medium uppercase text-zinc-500 dark:text-zinc-400">
                   Price
                 </dt>
-                <dd className="mt-1 text-sm text-zinc-900">
+                <dd className="mt-1 text-sm text-zinc-900 dark:text-zinc-100">
                   ${Number(product.price).toFixed(2)}
                 </dd>
               </div>
 
               <div>
-                <dt className="text-xs font-medium uppercase text-zinc-500">
+                <dt className="text-xs font-medium uppercase text-zinc-500 dark:text-zinc-400">
                   Stock
                 </dt>
-                <dd className="mt-1 text-sm text-zinc-900">{product.stock}</dd>
+                <dd className="mt-1 text-sm text-zinc-900 dark:text-zinc-100">
+                  {product.stock}
+                </dd>
               </div>
 
               <div>
-                <dt className="text-xs font-medium uppercase text-zinc-500">
+                <dt className="text-xs font-medium uppercase text-zinc-500 dark:text-zinc-400">
                   Status
                 </dt>
-                <dd className="mt-1 text-sm text-zinc-900">
+                <dd className="mt-1 text-sm text-zinc-900 dark:text-zinc-100">
                   {product.isActive ? "Active" : "Inactive"}
                 </dd>
               </div>
 
               <div className="sm:col-span-2">
-                <dt className="text-xs font-medium uppercase text-zinc-500">
+                <dt className="text-xs font-medium uppercase text-zinc-500 dark:text-zinc-400">
                   Description
                 </dt>
-                <dd className="mt-1 text-sm text-zinc-900">
+                <dd className="mt-1 text-sm text-zinc-900 dark:text-zinc-100">
                   {product.description ?? "No description"}
                 </dd>
               </div>
 
               <div>
-                <dt className="text-xs font-medium uppercase text-zinc-500">
+                <dt className="text-xs font-medium uppercase text-zinc-500 dark:text-zinc-400">
                   Created At
                 </dt>
-                <dd className="mt-1 text-sm text-zinc-900">
+                <dd className="mt-1 text-sm text-zinc-900 dark:text-zinc-100">
                   {product.createdAt}
                 </dd>
               </div>
 
               <div>
-                <dt className="text-xs font-medium uppercase text-zinc-500">
+                <dt className="text-xs font-medium uppercase text-zinc-500 dark:text-zinc-400">
                   Updated At
                 </dt>
-                <dd className="mt-1 text-sm text-zinc-900">
+                <dd className="mt-1 text-sm text-zinc-900 dark:text-zinc-100">
                   {product.updatedAt}
                 </dd>
               </div>

@@ -82,42 +82,55 @@ export default function HomePage() {
   return (
     <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
       <section className="mb-8">
-        <h1 className="text-4xl font-extrabold text-brand">
+        <h1 className="text-4xl font-extrabold text-brand dark:text-blue-400">
           Product Inventory Dashboard
         </h1>
-        <p className="mt-2 text-zinc-600">
+        <p className="mt-2 text-zinc-600 dark:text-zinc-400">
           Track product catalog items, active status, and available stock levels.
         </p>
       </section>
 
       {loading ? (
-        <p className="text-zinc-600">Loading...</p>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          {Array.from({ length: 3 }).map((_, index) => (
+            <div
+              key={index}
+              className="h-28 animate-pulse rounded-lg border border-zinc-200 bg-zinc-200/70 p-6 dark:border-zinc-800 dark:bg-zinc-800/70"
+            />
+          ))}
+        </div>
       ) : error ? (
         <div
           role="alert"
-          className="rounded-md border border-red-300 bg-red-50 p-4 text-sm text-red-800"
+          className="rounded-md border border-red-300 bg-red-50 p-4 text-sm text-red-800 dark:border-red-800 dark:bg-red-950/50 dark:text-red-300"
         >
           {error}
         </div>
       ) : (
         <section className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <div className="rounded-lg border border-zinc-200 bg-white p-6 shadow-sm">
-            <p className="text-sm font-medium text-zinc-500">Total Products</p>
-            <p className="mt-2 text-3xl font-bold text-zinc-900">
+          <div className="rounded-lg border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+            <p className="text-sm font-medium text-zinc-500 dark:text-zinc-400">
+              Total Products
+            </p>
+            <p className="mt-2 text-3xl font-bold text-zinc-900 dark:text-zinc-100">
               {totalProducts}
             </p>
           </div>
 
-          <div className="rounded-lg border border-zinc-200 bg-white p-6 shadow-sm">
-            <p className="text-sm font-medium text-zinc-500">Active Products</p>
-            <p className="mt-2 text-3xl font-bold text-zinc-900">
+          <div className="rounded-lg border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+            <p className="text-sm font-medium text-zinc-500 dark:text-zinc-400">
+              Active Products
+            </p>
+            <p className="mt-2 text-3xl font-bold text-zinc-900 dark:text-zinc-100">
               {activeProducts}
             </p>
           </div>
 
-          <div className="rounded-lg border border-zinc-200 bg-white p-6 shadow-sm">
-            <p className="text-sm font-medium text-zinc-500">Total Stock</p>
-            <p className="mt-2 text-3xl font-bold text-zinc-900">
+          <div className="rounded-lg border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+            <p className="text-sm font-medium text-zinc-500 dark:text-zinc-400">
+              Total Stock
+            </p>
+            <p className="mt-2 text-3xl font-bold text-zinc-900 dark:text-zinc-100">
               {totalStock}
             </p>
           </div>

@@ -143,15 +143,17 @@ export default function ProductsPage() {
     <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-zinc-900">Products</h1>
-          <p className="mt-2 text-zinc-600">
+          <h1 className="text-3xl font-bold text-zinc-900 dark:text-zinc-100">
+            Products
+          </h1>
+          <p className="mt-2 text-zinc-600 dark:text-zinc-400">
             Manage and search products from the NestJS inventory API.
           </p>
         </div>
 
         <Link
           href="/products/new"
-          className="rounded-md bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700"
+          className="rounded-md bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-dark"
         >
           Add Product
         </Link>
@@ -159,12 +161,14 @@ export default function ProductsPage() {
 
       {categories.length > 0 && (
         <div className="mb-6 flex flex-wrap items-center gap-2">
-          <span className="text-sm font-medium text-zinc-600">Categories:</span>
+          <span className="text-sm font-medium text-zinc-600 dark:text-zinc-400">
+            Categories:
+          </span>
           {categories.map((category) => (
             <Link
               key={category}
               href={`/products/category/${encodeURIComponent(category)}`}
-              className="rounded-full border border-zinc-300 bg-white px-3 py-1 text-xs font-medium text-zinc-700 hover:bg-zinc-100"
+              className="rounded-full border border-zinc-300 bg-white px-3 py-1 text-xs font-medium text-zinc-700 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
             >
               {category}
             </Link>
@@ -182,7 +186,7 @@ export default function ProductsPage() {
           value={keyword}
           onChange={(event) => setKeyword(event.target.value)}
           placeholder="Search products by keyword..."
-          className="flex-1 min-w-[220px] rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 focus:border-blue-600 focus:outline-none"
+          className="min-w-[220px] flex-1 rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
         />
         <Button type="submit" variant="primary">
           Search
@@ -204,12 +208,12 @@ export default function ProductsPage() {
       ) : error ? (
         <div
           role="alert"
-          className="rounded-md border border-red-300 bg-red-50 p-4 text-sm text-red-800"
+          className="rounded-md border border-red-300 bg-red-50 p-4 text-sm text-red-800 dark:border-red-800 dark:bg-red-950/50 dark:text-red-300"
         >
           {error}
         </div>
       ) : products.length === 0 ? (
-        <p className="text-zinc-600">No products yet</p>
+        <p className="text-zinc-600 dark:text-zinc-400">No products yet</p>
       ) : (
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {products.map((product) => (

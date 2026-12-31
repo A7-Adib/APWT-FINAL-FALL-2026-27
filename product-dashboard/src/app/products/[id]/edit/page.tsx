@@ -115,28 +115,30 @@ export default function EditProductPage() {
   }
 
   return (
-    <main className="mx-auto max-w-2xl px-6 py-10">
+    <main className="mx-auto max-w-2xl px-4 py-8 sm:px-6 sm:py-10">
       <div className="mb-6 flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-zinc-900">Edit Product</h1>
-          <p className="mt-1 text-sm text-zinc-600">
+          <h1 className="text-3xl font-bold text-zinc-900 dark:text-zinc-100">
+            Edit Product
+          </h1>
+          <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
             Update all product fields via PUT.
           </p>
         </div>
         <Link
           href={id ? `/products/${id}` : "/products"}
-          className="text-sm font-medium text-blue-600 hover:underline"
+          className="text-sm font-medium text-brand hover:text-brand-dark hover:underline dark:text-blue-400"
         >
           Back to details
         </Link>
       </div>
 
       {loading ? (
-        <p className="text-zinc-600">Loading...</p>
+        <p className="text-zinc-600 dark:text-zinc-400">Loading...</p>
       ) : loadError ? (
         <div
           role="alert"
-          className="rounded-md border border-red-300 bg-red-50 p-4 text-sm text-red-800"
+          className="rounded-md border border-red-300 bg-red-50 p-4 text-sm text-red-800 dark:border-red-800 dark:bg-red-950/50 dark:text-red-300"
         >
           {loadError}
         </div>

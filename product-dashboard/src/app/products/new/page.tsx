@@ -61,17 +61,19 @@ export default function NewProductPage() {
   }
 
   return (
-    <main className="mx-auto max-w-2xl px-6 py-10">
+    <main className="mx-auto max-w-2xl px-4 py-8 sm:px-6 sm:py-10">
       <div className="mb-6 flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-zinc-900">Add Product</h1>
-          <p className="mt-1 text-sm text-zinc-600">
+          <h1 className="text-3xl font-bold text-zinc-900 dark:text-zinc-100">
+            Add Product
+          </h1>
+          <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
             Create a new product in the inventory API.
           </p>
         </div>
         <Link
           href="/products"
-          className="text-sm font-medium text-blue-600 hover:underline"
+          className="text-sm font-medium text-brand hover:text-brand-dark hover:underline dark:text-blue-400"
         >
           Back to products
         </Link>

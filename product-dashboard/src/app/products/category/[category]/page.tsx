@@ -111,11 +111,11 @@ export default function CategoryProductsPage() {
       <div className="mb-6">
         <Link
           href="/products"
-          className="text-sm font-medium text-blue-600 hover:underline"
+          className="text-sm font-medium text-brand hover:text-brand-dark hover:underline dark:text-blue-400"
         >
           Back to products
         </Link>
-        <h1 className="mt-3 text-3xl font-bold text-zinc-900">
+        <h1 className="mt-3 text-3xl font-bold text-zinc-900 dark:text-zinc-100">
           Category: {categoryName}
         </h1>
       </div>
@@ -135,12 +135,12 @@ export default function CategoryProductsPage() {
       ) : error ? (
         <div
           role="alert"
-          className="rounded-md border border-red-300 bg-red-50 p-4 text-sm text-red-800"
+          className="rounded-md border border-red-300 bg-red-50 p-4 text-sm text-red-800 dark:border-red-800 dark:bg-red-950/50 dark:text-red-300"
         >
           {error}
         </div>
       ) : products.length === 0 ? (
-        <p className="text-zinc-600">No products yet</p>
+        <p className="text-zinc-600 dark:text-zinc-400">No products yet</p>
       ) : (
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {products.map((product) => (
