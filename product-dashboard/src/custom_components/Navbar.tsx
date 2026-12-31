@@ -9,6 +9,7 @@ import ThemeToggle from "@/custom_components/ThemeToggle";
 const NAV_LINKS = [
   { href: "/", label: "Home" },
   { href: "/products", label: "Products" },
+  { href: "/rendering", label: "Rendering" },
   { href: "/about", label: "About" },
   { href: "/help", label: "Help" },
 ];
