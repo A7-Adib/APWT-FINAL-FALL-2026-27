@@ -40,9 +40,24 @@ export default function PriceStockForm({
   const [errors, setErrors] = useState<string[]>([]);
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [attempted, setAttempted] = useState(false);
+
+  const isPriceInvalid =
+    attempted && (price.trim() === "" || Number(price) <= 0 || Number.isNaN(Number(price)));
+  const isStockInvalid =
+    attempted && (stock.trim() === "" || Number(stock) < 0 || Number.isNaN(Number(stock)));
+
+  function inputClass(invalid: boolean): string {
+    return `mt-1 w-full rounded-md border px-3 py-2 text-sm text-zinc-900 bg-white focus:outline-none focus:ring-2 dark:bg-zinc-950 dark:text-zinc-100 ${
+      invalid
+        ? "border-red-500 focus:border-red-500 focus:ring-red-500/30 dark:border-red-500"
+        : "border-zinc-300 focus:border-brand focus:ring-brand/30 dark:border-zinc-700"
+    }`;
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    setAttempted(true);
     setErrors([]);
     setSuccess(false);
     setSubmitting(true);
@@ -64,18 +79,18 @@ export default function PriceStockForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="mt-6 rounded-lg border border-zinc-200 bg-white p-6 shadow-sm space-y-4"
+      className="mt-6 space-y-4 rounded-lg border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900"
     >
-      <h2 className="text-lg font-semibold text-zinc-900">
+      <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">
         Quick Update: Price &amp; Stock
       </h2>
 
       {errors.length > 0 && (
         <div
           role="alert"
-          className="rounded-md border border-red-300 bg-red-50 p-3 text-sm text-red-800"
+          className="rounded-md border border-red-300 bg-red-50 p-3 text-sm text-red-800 dark:border-red-800 dark:bg-red-950/50 dark:text-red-300"
         >
-          <ul className="list-disc pl-5 space-y-1">
+          <ul className="list-disc space-y-1 pl-5">
             {errors.map((message, index) => (
               <li key={`${message}-${index}`}>{message}</li>
             ))}
@@ -84,7 +99,7 @@ export default function PriceStockForm({
       )}
 
       {success && (
-        <p className="text-sm font-medium text-green-700">
+        <p className="text-sm font-medium text-green-700 dark:text-green-400">
           Price and stock updated.
         </p>
       )}
@@ -93,7 +108,7 @@ export default function PriceStockForm({
         <div>
           <label
             htmlFor="patch-price"
-            className="block text-sm font-medium text-zinc-700"
+            className="block text-sm font-medium text-zinc-700 dark:text-zinc-200"
           >
             Price
           </label>
@@ -103,14 +118,15 @@ export default function PriceStockForm({
             step="0.01"
             value={price}
             onChange={(event) => setPrice(event.target.value)}
-            className="mt-1 w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 focus:border-blue-600 focus:outline-none"
+            aria-invalid={isPriceInvalid}
+            className={inputClass(isPriceInvalid)}
           />
         </div>
 
         <div>
           <label
             htmlFor="patch-stock"
-            className="block text-sm font-medium text-zinc-700"
+            className="block text-sm font-medium text-zinc-700 dark:text-zinc-200"
           >
             Stock
           </label>
@@ -119,7 +135,8 @@ export default function PriceStockForm({
             type="number"
             value={stock}
             onChange={(event) => setStock(event.target.value)}
-            className="mt-1 w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 focus:border-blue-600 focus:outline-none"
+            aria-invalid={isStockInvalid}
+            className={inputClass(isStockInvalid)}
           />
         </div>
       </div>

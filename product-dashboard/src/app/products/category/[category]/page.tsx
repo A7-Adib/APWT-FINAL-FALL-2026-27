@@ -121,7 +121,17 @@ export default function CategoryProductsPage() {
       </div>
 
       {loading ? (
-        <p className="text-zinc-600">Loading...</p>
+        <div
+          aria-label="Loading category products"
+          className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
+        >
+          {Array.from({ length: 6 }).map((_, index) => (
+            <div
+              key={index}
+              className="h-52 animate-pulse rounded-lg border border-zinc-200 bg-zinc-200/70 p-5 dark:border-zinc-800 dark:bg-zinc-800/70"
+            />
+          ))}
+        </div>
       ) : error ? (
         <div
           role="alert"
