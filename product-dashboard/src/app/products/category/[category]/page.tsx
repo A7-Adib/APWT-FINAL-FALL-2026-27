@@ -102,6 +102,10 @@ export default function CategoryProductsPage() {
     );
   }
 
+  function handleProductDeleted(deletedId: number) {
+    setProducts((prev) => prev.filter((item) => item.id !== deletedId));
+  }
+
   return (
     <main className="mx-auto max-w-6xl px-6 py-10">
       <div className="mb-6">
@@ -134,6 +138,7 @@ export default function CategoryProductsPage() {
               key={product.id}
               product={product}
               onUpdated={handleProductUpdated}
+              onDeleted={handleProductDeleted}
             />
           ))}
         </div>

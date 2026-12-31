@@ -11,6 +11,7 @@ const API_BASE_URL = "http://localhost:4000";
 type ProductCardProps = {
   product: Product;
   onUpdated?: (updated: Product) => void;
+  onDeleted?: (deletedId: number) => void;
 };
 
 function extractProduct(payload: unknown): Product | null {
@@ -25,9 +26,30 @@ function extractProduct(payload: unknown): Product | null {
   return null;
 }
 
-export default function ProductCard({ product, onUpdated }: ProductCardProps) {
+function formatAxiosError(err: unknown, fallback: string): string {
+  if (axios.isAxiosError(err)) {
+    const message = err.response?.data?.message;
+    if (Array.isArray(message)) {
+      return message.join(", ");
+    }
+    if (typeof message === "string" && message.trim()) {
+      return message;
+    }
+    if (err.message) {
+      return err.message;
+    }
+  }
+  return fallback;
+}
+
+export default function ProductCard({
+  product,
+  onUpdated,
+  onDeleted,
+}: ProductCardProps) {
   const [isActive, setIsActive] = useState(product.isActive);
   const [toggling, setToggling] = useState(false);
+  const [deleting, setDeleting] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
 
   const currentActive = onUpdated ? product.isActive : isActive;
@@ -46,20 +68,31 @@ export default function ProductCard({ product, onUpdated }: ProductCardProps) {
         onUpdated(updated ?? { ...product, isActive: nextActive });
       }
     } catch (err) {
-      if (axios.isAxiosError(err)) {
-        const message = err.response?.data?.message;
-        setActionError(
-          Array.isArray(message)
-            ? message.join(", ")
-            : typeof message === "string"
-              ? message
-              : err.message || "Failed to toggle product status."
-        );
-      } else {
-        setActionError("Failed to toggle product status.");
-      }
+      setActionError(formatAxiosError(err, "Failed to toggle product status."));
     } finally {
       setToggling(false);
+    }
+  }
+
+  async function handleDelete() {
+    const confirmed = window.confirm(
+      `Are you sure you want to delete "${product.name}"?`
+    );
+    if (!confirmed) {
+      return;
+    }
+
+    setDeleting(true);
+    setActionError(null);
+    try {
+      await axios.delete(`${API_BASE_URL}/products/${product.id}`);
+      if (onDeleted) {
+        onDeleted(product.id);
+      }
+    } catch (err) {
+      setActionError(formatAxiosError(err, "Failed to delete product."));
+    } finally {
+      setDeleting(false);
     }
   }
 
@@ -94,14 +127,24 @@ export default function ProductCard({ product, onUpdated }: ProductCardProps) {
         <Link href={`/products/${product.id}`} className={styles.link}>
           View details
         </Link>
-        <button
-          type="button"
-          onClick={handleToggleActive}
-          disabled={toggling}
-          className={styles.toggleBtn}
-        >
-          {toggling ? "Updating..." : "Toggle Active"}
-        </button>
+        <div style={{ display: "flex", gap: "0.5rem" }}>
+          <button
+            type="button"
+            onClick={handleToggleActive}
+            disabled={toggling || deleting}
+            className={styles.toggleBtn}
+          >
+            {toggling ? "Updating..." : "Toggle Active"}
+          </button>
+          <button
+            type="button"
+            onClick={handleDelete}
+            disabled={deleting || toggling}
+            className={styles.deleteBtn}
+          >
+            {deleting ? "Deleting..." : "Delete"}
+          </button>
+        </div>
       </div>
     </article>
   );

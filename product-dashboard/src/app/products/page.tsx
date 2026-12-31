@@ -130,6 +130,10 @@ export default function ProductsPage() {
     );
   }
 
+  function handleProductDeleted(deletedId: number) {
+    setProducts((prev) => prev.filter((item) => item.id !== deletedId));
+  }
+
   const categories = Array.from(
     new Set(products.map((product) => product.category))
   );
@@ -205,6 +209,7 @@ export default function ProductsPage() {
               key={product.id}
               product={product}
               onUpdated={handleProductUpdated}
+              onDeleted={handleProductDeleted}
             />
           ))}
         </div>
